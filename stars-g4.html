@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>نجمات الاختبار المعياري ١ و٢، الصف الرابع | أكاديمية أ.خلود للرياضيات</title>
+<title>نجمات الاختبار المعياري ١ و٢، الرابع أ | أكاديمية أ.خلود للرياضيات</title>
 <link rel="icon" href="img/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@400;600&display=swap">
 <style>
@@ -29,7 +29,7 @@ h1{font-family:var(--disp);font-size:clamp(36px,8vw,64px);line-height:1.2;margin
 .grp h2{font-family:var(--disp);font-size:clamp(23px,4.4vw,32px);line-height:1.35;text-align:center;margin:0;color:var(--gold)}
 .grp>p{text-align:center;color:var(--soft);margin:2px 0 16px}
 .stars{position:relative;list-style:none;margin:0;padding:0 0 26px;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 8px}
-.stars li{flex:0 0 calc((100% - 40px)/6)}
+.stars li{flex:0 0 calc((100% - 40px)/5)}
 .stars li:nth-child(even){transform:translateY(26px)}
 .top6{border:2px solid rgba(255,210,63,.55);border-radius:28px;padding:18px 12px 20px;background:rgba(7,38,63,.45)}
 .st{width:100%;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -57,7 +57,7 @@ dialog button{background:#14285f;color:#fff;border-radius:999px;min-height:44px;
 <canvas id="dust" aria-hidden="true"></canvas>
 <div class="wrap">
   <div class="top"><img src="img/logo.png" alt=""><b>أكاديمية أ.خلود<br>للرياضيات</b><a id="back" href="./#nafs">العودة للمنصة</a></div>
-  <header class="head"><h1>نجمات الاختبار المعياري</h1><p class="no">المعياري ١ و٢</p><p>طالبات الصف الرابع الحاصلات على الدرجة الكاملة في الرياضيات</p></header>
+  <header class="head"><h1>نجمات الاختبار المعياري</h1><p class="no">المعياري ١ و٢</p><p>طالبات الصف الرابع أ الحاصلات على الدرجة الكاملة في الرياضيات</p></header>
   <main id="field"><svg id="lines" aria-hidden="true"></svg>
     <section class="grp top6"><h2>نجمات القمة</h2><p>الدرجة الكاملة في الاختبارين معًا</p><ul class="stars" data-g="0"></ul></section>
     <section class="grp"><h2>نجمات المعياري ٢</h2><p>الدرجة الكاملة في الاختبار الثاني</p><ul class="stars" data-g="1"></ul></section>
@@ -66,7 +66,7 @@ dialog button{background:#14285f;color:#fff;border-radius:999px;min-height:44px;
   <p class="hint">اضغطي على نجمتك لتقرئي رسالة التهنئة</p>
 </div>
 <footer class="ground">
-  <div class="crew"><img src="img/girl-trophy.webp" alt="طالبة الأكاديمية تحمل كأسًا"><p>مبارك لنجمات الصف الرابع!</p><img src="img/pz-clap.webp" alt="قطعة الأحجية تصفق"></div>
+  <div class="crew"><img src="img/girl-trophy.webp" alt="طالبة الأكاديمية تحمل كأسًا"><p>مبارك لنجمات الرابع أ!</p><img src="img/pz-clap.webp" alt="قطعة الأحجية تصفق"></div>
   <p class="stamp">إعداد المعلمة/أ. خلود سالم</p><small>ابتدائية التحفيظ الأولى بأبها، ١٤٤٨هـ</small>
 </footer>
 <dialog id="dlg" aria-labelledby="dn"><img src="img/girl-clap.webp" alt=""><h2 id="dn"></h2><span class="sc" id="ds"></span><p id="dm"></p><button id="dx">إغلاق</button></dialog>
@@ -75,27 +75,15 @@ dialog button{background:#14285f;color:#fff;border-radius:999px;min-height:44px;
 // ثلاث مجموعات: القمة، المعياري ٢، المعياري ١ — [الاسم، الرسالة]
 const G=[[
 ["الجوري عبدالله","درجتان كاملتان في اختبارين. ثباتكِ على القمة يُفرح القلب يا الجوري!"],
-["جود عبدالله","جدتِ بأجمل ما عندكِ مرتين يا جود. فخورة بكِ!"],
 ["حور محمد","إتقان في الأول وإتقان في الثاني. مبارك لكِ يا حور!"],
-["رسيل عبدالله","القمة تعرفكِ جيدًا يا رسيل. واصلي هذا التألق!"],
-["لتين علي","اختباران بلا خطأ واحد في الرياضيات. أبدعتِ يا لتين!"],
-["ميرا عبود","تميزكِ لم يكن صدفة يا ميرا، فقد أثبتِّه مرتين. أحسنتِ!"]],[
+["رسيل عبدالله","القمة تعرفكِ جيدًا يا رسيل. واصلي هذا التألق!"]],[
 ["أسيل عبدالعزيز","وصلتِ إلى الدرجة الكاملة بجهدكِ يا أسيل. مبارك لكِ!"],
 ["ترف علي","اجتهدتِ فلمعت نجمتكِ يا ترف. فخورة بكِ!"],
-["دانه ابراهيم","حلول دقيقة ودرجة كاملة. رائعة يا دانه!"],
 ["هاديه يحي","هدوؤكِ في التفكير قادكِ إلى القمة يا هاديه. أحسنتِ!"],
 ["يسرى ابراهيم","مثابرتكِ صنعت نجاحًا جميلًا يا يسرى. إلى الأمام!"]],[
-["توليب عبدالله","أزهر اجتهادكِ درجةً كاملة يا توليب. مبارك!"],
 ["جنى علي","جنيتِ ثمرة عملكِ يا جنى. أحسنتِ!"],
 ["جود أحمد","فكرتِ بهدوء وأجبتِ بإتقان. مبارك يا جود!"],
-["سما عبدالله","نجمتكِ تزيّن السماء يا سما. واصلي التألق!"],
-["سما عبدالصمد","إجابات كاملة من أول سؤال إلى آخره. رائعة يا سما!"],
-["سما محمد","تركيزكِ وصبركِ أوصلاكِ إلى القمة. أحسنتِ يا سما!"],
-["سمو عبدالعزيز","لكِ من اسمكِ نصيب يا سمو. مبارك هذا التفوق!"],
-["شموخ أحمد","ارفعي رأسكِ بهذا الإنجاز يا شموخ. فخورة بكِ!"],
-["فرح سعيد","أفرحتِنا بدرجتكِ الكاملة يا فرح. استمري!"],
-["ميان محمد","خطوات حلكِ مرتبة ومتقنة يا ميان. أبدعتِ!"],
-["نسيم عبدالله","عمل جميل من البداية إلى النهاية. مبارك يا نسيم!"]]];
+["فرح سعيد","أفرحتِنا بدرجتكِ الكاملة يا فرح. استمري!"]]];
 const T=['٢٥ من ٢٥ في الاختبارين','٢٥ من ٢٥ في المعياري ٢','٢٥ من ٢٥ في المعياري ١'];
 const $=i=>document.getElementById(i),C=['#ffd23f','#5fe0d8','#8fc0ff','#ff9d8f'];
 document.querySelectorAll('.stars').forEach((u,g)=>u.innerHTML=G[g].map(([n],i)=>`<li><button class="st" data-g="${g}" data-i="${i}" style="--d:${-(i*7%18)/5}s"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M50 5l13.5 27.6 30.4 4.3-22 21.3 5.3 30.2L50 74 22.800 88.400l5.300-30.200-22-21.300 30.400-4.300z" fill="#ffd23f" stroke="${C[i%4]}" stroke-width="5" stroke-linejoin="round"/><path d="M50 16l9.500 19.500" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><text x="50" y="62" text-anchor="middle" font-family="Reem Kufi,Tahoma" font-weight="700" font-size="25" fill="#14285f">٢٥</text></svg><b>${n}</b></button></li>`).join(''));
