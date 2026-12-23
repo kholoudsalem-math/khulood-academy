@@ -294,6 +294,11 @@ section{padding-block:26px}
 .qt-nfs .qgo{background:#7357d6}
 .qt-chl{background:linear-gradient(100deg,#fff4d1,#ffe4ea 45%,#dcefff);border-color:#f2b33d;box-shadow:-5px 5px 0 #0fa3a3}
 .qt-chl .qgo{background:#d93a30}
+.qt-sfr{background:linear-gradient(100deg,#ddf6f4,#fff4d1 45%,#ffe4ea);border-color:#0fa3a3;box-shadow:-5px 5px 0 #3f80d4;cursor:default}
+.qt-sfr:hover{transform:none}
+.qgos{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.qt-sfr .qgo{background:#0e8f8c;text-decoration:none;text-align:center}
+.qt-sfr .qgo.soon{background:#b9b3cf;cursor:default}
 .quick.rev-q{grid-template-columns:1fr;padding-top:0}
 .rev-body{padding:0!important;overflow:hidden!important}
 .rev-body iframe{display:block;width:100%;height:100%;border:0}
@@ -317,7 +322,7 @@ section{padding-block:26px}
 .vpop-head h2{flex:1;font-size:clamp(20px,3.4vw,26px);color:var(--band-ink)}
 .vpop-body{flex:1;overflow-y:auto;padding-block:16px calc(20px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
 .vpop-stamp{text-align:center;font-family:var(--display);font-size:17px;margin:22px 0 0}
-@media (max-width:760px){.quick{grid-template-columns:1fr}.qt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;padding:14px}.qic{width:60px;height:60px}.qgo{grid-column:2;justify-self:start}}
+@media (max-width:760px){.quick{grid-template-columns:1fr}.qgos{grid-column:2;justify-self:start;flex-direction:row;flex-wrap:wrap}.qt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;padding:14px}.qic{width:60px;height:60px}.qgo{grid-column:2;justify-self:start}}
 .crew-hello{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,20px);background:var(--band);border-radius:20px;padding:16px 12px 0;margin-bottom:16px}
 .crew-hello .mc{width:clamp(84px,14vw,130px);height:clamp(100px,17vw,156px)}
 .hello-bubble{align-self:center;margin:0 0 18px;background:var(--card);color:var(--ink);border:2px solid var(--lav);border-radius:20px;padding:12px 18px;font-family:var(--display);font-size:clamp(16px,2.6vw,22px);line-height:1.6;text-align:center;box-shadow:0 6px 16px rgba(115,87,214,.15);min-width:0}
@@ -487,6 +492,10 @@ footer .wrap{padding-block:22px;display:flex;justify-content:space-between;gap:1
   <!-- REVIEW3 -->
   <section class="quick rev-q" id="review" aria-label="مراجعة شاملة للصف الثالث الابتدائي">
     <button class="qt qt-rev qt-wide" type="button" data-open-review><span class="qic"><img src="img/logo.png" alt="" width="54" height="54" style="border-radius:12px"></span><span class="qtx"><b>مراجعة شاملة للصف الثالث الابتدائي</b><small>مسابقات تفاعلية لكل مهارات الفصل الدراسي الأول: ١٩ مهارة، ومسابقة لكل فصل، ومسابقة شاملة فردية أو بين فريقين</small></span><span class="qgo">ابدئي المراجعة ←</span></button>
+  </section>
+  <!-- SHIFRAT: شفرات حل المسألة - الفهم القرائي -->
+  <section class="quick rev-q" id="shifrat" aria-label="شفرات حل المسألة - الفهم القرائي">
+    <div class="qt qt-sfr qt-wide"><span class="qic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="19" height="30" rx="4" fill="#fff" stroke="#14325c" stroke-width="2"/><rect x="24" y="9" width="19" height="30" rx="4" fill="#fff" stroke="#14325c" stroke-width="2"/><path d="M9 17h11M9 22h11M9 27h7" stroke="#0fa3a3" stroke-width="2.4" stroke-linecap="round"/><circle cx="33.5" cy="21" r="5.5" fill="none" stroke="#d93a30" stroke-width="2.6"/><path d="M37.5 25l4 4" stroke="#d93a30" stroke-width="2.8" stroke-linecap="round"/><rect x="28" y="31" width="4" height="4" rx="1" fill="#f2b33d"/><rect x="33" y="31" width="4" height="4" rx="1" fill="#3f80d4"/></svg></span><span class="qtx"><b>شفرات حل المسألة – الفهم القرائي</b><small>مسائل لفظية من كتاب الصف الثالث، ولكل مسألة إطار للحل بالخطوات الأربع: أفهم • أخطط • أحل • أتحقق</small></span><span class="qgos"><a class="qgo" href="files/masar-alfahm-g3-s1.pdf" target="_blank" rel="noopener">الفصل الدراسي الأول ←</a><span class="qgo soon" aria-disabled="true">الفصل الدراسي الثاني · قريبًا</span></span></div>
   </section>
   <div class="vpop" id="revPop" hidden role="dialog" aria-modal="true" aria-labelledby="revTitle"><div class="vpop-head"><div class="vpop-in"><h2 id="revTitle">مراجعة شاملة للصف الثالث الابتدائي</h2><button class="x" id="closeReview" type="button" aria-label="إغلاق المراجعة">×</button></div></div><div class="vpop-body rev-body"><iframe id="revFrame" title="مسابقات المراجعة الشاملة" src="about:blank"></iframe></div></div>
 
