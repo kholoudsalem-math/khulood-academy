@@ -6,103 +6,49 @@
 <meta name="robots" content="noindex">
 <title>نجمات الاختبار المعياري ١ و٢، الرابع أ | أكاديمية أ.خلود للرياضيات</title>
 <link rel="icon" href="img/logo.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@400;600&display=swap">
-<style>
-:root{--sky:#07263f;--mid:#0d5068;--dawn:#1f8f92;--gold:#ffd23f;--ink:#fff;--soft:#d3eef2;--disp:"Reem Kufi","Readex Pro",Tahoma,sans-serif}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:17px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip;background:var(--sky) linear-gradient(180deg,#07263f 0%,#0b3f59 55%,#157079 100%) no-repeat}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:14px}
-#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.wrap{position:relative;width:100%;max-width:1120px;margin:0 auto;padding:16px}
-.top{display:flex;align-items:center;gap:12px}
-.top img{width:52px;height:52px;border-radius:12px;background:#fff;padding:3px}
-.top b{flex:1;font-family:var(--disp);font-size:18px;line-height:1.3}
-.top a{color:#fff;min-height:44px;display:inline-flex;align-items:center;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font-size:14px;text-decoration:none;white-space:nowrap}
-.head{text-align:center;padding:22px 0 6px}
-h1{font-family:var(--disp);font-size:clamp(36px,8vw,64px);line-height:1.2;margin:0;color:var(--gold)}
-.head .no{display:inline-block;background:var(--gold);color:#14285f!important;font-family:var(--disp);font-weight:700;border-radius:999px;padding:2px 24px;font-size:22px!important}
-.head p{margin:8px auto 0;max-width:40ch;font-size:18px;color:var(--soft)}
-#field{position:relative;margin-top:18px}
-#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.grp{margin-top:34px}
-.grp h2{font-family:var(--disp);font-size:clamp(23px,4.4vw,32px);line-height:1.35;text-align:center;margin:0;color:var(--gold)}
-.grp>p{text-align:center;color:var(--soft);margin:2px 0 16px}
-.stars{position:relative;list-style:none;margin:0;padding:0 0 26px;display:flex;flex-wrap:wrap;justify-content:center;gap:34px 8px}
-.stars li{flex:0 0 calc((100% - 40px)/5)}
-.stars li:nth-child(even){transform:translateY(26px)}
-.top6{border:2px solid rgba(255,210,63,.55);border-radius:28px;padding:18px 12px 20px;background:rgba(7,38,63,.45)}
-.st{width:100%;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
-.st svg{width:clamp(74px,10vw,112px);height:auto;overflow:visible;filter:drop-shadow(0 0 12px rgba(255,210,63,.55));transition:transform .2s;animation:tw 3.6s ease-in-out infinite;animation-delay:var(--d)}
-.st:hover svg{transform:scale(1.1) rotate(-6deg)}
-.st b{font-family:var(--disp);font-size:clamp(16px,2.1vw,21px);line-height:1.35;text-align:center}
-@keyframes tw{50%{filter:drop-shadow(0 0 22px rgba(255,210,63,.95))}}
-.hint{text-align:center;color:var(--soft);font-size:15px;margin:16px 0 0}
-.ground{flex:1;position:relative;margin-top:14px;background:#fff;color:#14285f;border-radius:50% 50% 0 0/70px 70px 0 0;padding:0 16px 22px;text-align:center}
-.crew{display:flex;justify-content:center;align-items:flex-end;gap:16px;transform:translateY(-26px);margin-bottom:-14px}
-.crew img{height:clamp(120px,22vw,170px);width:auto}
-.crew p{align-self:center;margin:0;max-width:22ch;background:#ffd23f;color:#14285f;border-radius:18px;padding:10px 16px;font-family:var(--disp);font-size:clamp(16px,2.4vw,21px);line-height:1.5}
-.stamp{margin:0;font-family:var(--disp);font-size:19px}.ground small{color:#46558c;font-size:14px}
-dialog{border:0;border-radius:24px;padding:26px 22px 22px;width:min(420px,calc(100% - 32px));text-align:center;color:#14285f;background:#fff;border-top:10px solid var(--gold)}
-dialog::backdrop{background:rgba(8,14,44,.72)}
-dialog img{height:130px}dialog h2{font-family:var(--disp);font-size:30px;margin:6px 0 0;line-height:1.3}
-dialog .sc{display:inline-block;background:var(--gold);border-radius:999px;padding:2px 16px;font-weight:600;margin:6px 0}
-dialog p{margin:8px 0 16px;font-size:18px;line-height:1.8}
-dialog button{background:#14285f;color:#fff;border-radius:999px;min-height:44px;padding:8px 28px;font-weight:600}
-@media(max-width:700px){.stars{row-gap:30px}.stars li{flex-basis:calc((100% - 16px)/3)}.crew{gap:8px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="stars-board.css">
 </head>
 <body>
-<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="conf" aria-hidden="true"></canvas>
 <div class="wrap">
-  <div class="top"><img src="img/logo.png" alt=""><b>أكاديمية أ.خلود<br>للرياضيات</b><a id="back" href="./#nafs">العودة للمنصة</a></div>
-  <header class="head"><h1>نجمات الاختبار المعياري</h1><p class="no">المعياري ١ و٢</p><p>طالبات الصف الرابع أ الحاصلات على الدرجة الكاملة في الرياضيات</p></header>
-  <main id="field"><svg id="lines" aria-hidden="true"></svg>
-    <section class="grp top6"><h2>نجمات القمة</h2><p>الدرجة الكاملة في الاختبارين معًا</p><ul class="stars" data-g="0"></ul></section>
-    <section class="grp"><h2>نجمات المعياري ٢</h2><p>الدرجة الكاملة في الاختبار الثاني</p><ul class="stars" data-g="1"></ul></section>
-    <section class="grp"><h2>نجمات المعياري ١</h2><p>الدرجة الكاملة في الاختبار الأول</p><ul class="stars" data-g="2"></ul></section>
+  <header class="top">
+    <div class="org"><img src="img/school.webp" alt="شعار المدرسة"><p><b>المملكة العربية السعودية</b><br>ابتدائية ومتوسطة التحفيظ الأولى<br>والمتوسطة العاشرة بأبها</p></div>
+    <div class="ctl"><button id="play" class="play"><i id="pi"></i><span id="pt">عرض الفيديو التلقائي</span></button><button id="snd" class="snd" aria-pressed="false" aria-label="الصوت"></button></div>
+    <div class="org end"><p><b>أكاديمية أ.خلود</b><br>للرياضيات</p><img src="img/logo.png" alt="شعار الأكاديمية"></div>
+  </header>
+  <main>
+    <div class="head"><span class="chip">مادة الرياضيات</span><h1>نجمات الاختبار المعياري</h1><p>الصف الرابع أ · المعياري ١ و٢ · الدرجة الكاملة</p></div>
+    <ul id="cards"></ul>
+    <p class="hint">اضغطي على نجمة الطالبة لكشف كلمة الشكر والتقدير</p>
   </main>
-  <p class="hint">اضغطي على نجمتك لتقرئي رسالة التهنئة</p>
+  <footer><div><small>معلمة المادة</small><b>أ. خلود سالم</b></div><span class="pride">★ فخر واعتزاز بتفوق طالباتنا ★</span><div><small>مديرة المدرسة</small><b>أ. حنان عبدالوهاب</b></div></footer>
+  <p class="stamp">إعداد المعلمة/أ. خلود سالم</p>
+  <a class="back" href="./#nafs">العودة للمنصة</a>
 </div>
-<footer class="ground">
-  <div class="crew"><img src="img/girl-trophy.webp" alt="طالبة الأكاديمية تحمل كأسًا"><p>مبارك لنجمات الرابع أ!</p><img src="img/pz-clap.webp" alt="قطعة الأحجية تصفق"></div>
-  <p class="stamp">إعداد المعلمة/أ. خلود سالم</p><small>ابتدائية التحفيظ الأولى بأبها، ١٤٤٨هـ</small>
-</footer>
-<dialog id="dlg" aria-labelledby="dn"><img src="img/girl-clap.webp" alt=""><h2 id="dn"></h2><span class="sc" id="ds"></span><p id="dm"></p><button id="dx">إغلاق</button></dialog>
 <script>
-{
-// ثلاث مجموعات: القمة، المعياري ٢، المعياري ١ — [الاسم، الرسالة]
-const G=[[
-["الجوري عبدالله","درجتان كاملتان في اختبارين. ثباتكِ على القمة يُفرح القلب يا الجوري!"],
-["حور محمد","إتقان في الأول وإتقان في الثاني. مبارك لكِ يا حور!"],
-["رسيل عبدالله","القمة تعرفكِ جيدًا يا رسيل. واصلي هذا التألق!"]],[
-["أسيل عبدالعزيز","وصلتِ إلى الدرجة الكاملة بجهدكِ يا أسيل. مبارك لكِ!"],
-["ترف علي","اجتهدتِ فلمعت نجمتكِ يا ترف. فخورة بكِ!"],
-["هاديه يحي","هدوؤكِ في التفكير قادكِ إلى القمة يا هاديه. أحسنتِ!"],
-["يسرى ابراهيم","مثابرتكِ صنعت نجاحًا جميلًا يا يسرى. إلى الأمام!"]],[
-["جنى علي","جنيتِ ثمرة عملكِ يا جنى. أحسنتِ!"],
-["جود أحمد","فكرتِ بهدوء وأجبتِ بإتقان. مبارك يا جود!"],
-["فرح سعيد","أفرحتِنا بدرجتكِ الكاملة يا فرح. استمري!"]]];
-const T=['٢٥ من ٢٥ في الاختبارين','٢٥ من ٢٥ في المعياري ٢','٢٥ من ٢٥ في المعياري ١'];
-const $=i=>document.getElementById(i),C=['#ffd23f','#5fe0d8','#8fc0ff','#ff9d8f'];
-document.querySelectorAll('.stars').forEach((u,g)=>u.innerHTML=G[g].map(([n],i)=>`<li><button class="st" data-g="${g}" data-i="${i}" style="--d:${-(i*7%18)/5}s"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M50 5l13.5 27.6 30.4 4.3-22 21.3 5.3 30.2L50 74 22.800 88.400l5.300-30.200-22-21.300 30.400-4.300z" fill="#ffd23f" stroke="${C[i%4]}" stroke-width="5" stroke-linejoin="round"/><path d="M50 16l9.500 19.500" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/><text x="50" y="62" text-anchor="middle" font-family="Reem Kufi,Tahoma" font-weight="700" font-size="25" fill="#14285f">٢٥</text></svg><b>${n}</b></button></li>`).join(''));
-const dlg=$('dlg');
-$('field').onclick=e=>{const b=e.target.closest('.st');if(!b)return;const s=G[b.dataset.g][b.dataset.i];$('ds').textContent=T[b.dataset.g];$('dn').textContent=s[0];$('dm').textContent=s[1];dlg.showModal()};
-$('back').onclick=()=>{try{localStorage.setItem('kh_grade',JSON.stringify('4'))}catch(e){}};
-$('dx').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-const draw=()=>{
-  const f=$('field').getBoundingClientRect();
-  const cols=innerWidth>700?6:3;let d='';
-  document.querySelectorAll('.stars').forEach(u=>{const p=[...u.querySelectorAll('.st svg')].map(s=>{const r=s.getBoundingClientRect();return[r.x-f.x+r.width/2,r.y-f.y+r.height/2]});
-    p.forEach((q,i)=>{if(i%cols)d+=`M${p[i-1]}L${q}`})});
-  $('lines').innerHTML=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>`;
-  const c=$('dust'),w=document.documentElement.clientWidth,h=document.body.scrollHeight;c.width=w;c.height=h;c.style.height=h+'px';
-  const x=c.getContext('2d');let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;
-  for(let i=0;i<w*h/6500;i++){x.globalAlpha=.25+R()*.6;x.fillStyle='#fff';x.beginPath();x.arc(R()*w,R()*h*.82,.5+R()*1.4,0,7);x.fill()}
-};
-const ro=new ResizeObserver(draw);ro.observe($('field'));document.fonts?.ready.then(draw);
-}
+const TAG="٢٥ من ٢٥";
+const SEC=[["نجمات القمة","الدرجة الكاملة في الاختبارين معًا","المعياري ١ و٢ - مادة الرياضيات"],["نجمات المعياري ١","الدرجة الكاملة في الاختبار الأول","المعياري ١ - مادة الرياضيات"],["نجمات المعياري ٢","الدرجة الكاملة في الاختبار الثاني","المعياري ٢ - مادة الرياضيات"]];
+// [الاسم، الرسالة، رقم القسم]
+const S=[
+["الجوري عبدالله","درجتان كاملتان في اختبارين. ثباتكِ على القمة يُفرح القلب يا الجوري!",0],
+["حور محمد","إتقان في الأول وإتقان في الثاني. مبارك لكِ يا حور!",0],
+["رسيل عبدالله","القمة تعرفكِ جيدًا يا رسيل. واصلي هذا التألق!",0],
+["الجوري عبدالله","بداية قوية ودرجة كاملة من أول اختبار. أحسنتِ يا الجوري!",1],
+["جنى علي","جنيتِ ثمرة عملكِ يا جنى. أحسنتِ!",1],
+["جود أحمد","فكرتِ بهدوء وأجبتِ بإتقان. مبارك يا جود!",1],
+["حور محمد","إجابات كاملة من أول سؤال إلى آخره. رائعة يا حور!",1],
+["رسيل عبدالله","تركيزكِ وصبركِ أوصلاكِ إلى الدرجة الكاملة. مبارك يا رسيل!",1],
+["فرح سعيد","أفرحتِنا بدرجتكِ الكاملة يا فرح. استمري!",1],
+["أسيل عبدالعزيز","وصلتِ إلى الدرجة الكاملة بجهدكِ يا أسيل. مبارك لكِ!",2],
+["ترف علي","اجتهدتِ فلمعت نجمتكِ يا ترف. فخورة بكِ!",2],
+["الجوري عبدالله","حافظتِ على تميزكِ بدرجة كاملة جديدة. فخورة بكِ يا الجوري!",2],
+["حور محمد","خطوات حلكِ مرتبة ومتقنة يا حور. إلى مزيد من النجاح!",2],
+["رسيل عبدالله","نجمة تلمع بالعمل والمثابرة. أبدعتِ يا رسيل!",2],
+["هاديه يحي","هدوؤكِ في التفكير قادكِ إلى القمة يا هاديه. أحسنتِ!",2],
+["يسرى ابراهيم","مثابرتكِ صنعت نجاحًا جميلًا يا يسرى. إلى الأمام!",2]];
+document.querySelector('.back').addEventListener('click',()=>{try{localStorage.setItem('kh_grade',JSON.stringify('4'))}catch(e){}});
 </script>
+<script src="stars-board.js"></script>
 </body>
 </html>

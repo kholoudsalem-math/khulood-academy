@@ -2,8 +2,10 @@
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const P='M50 6c2.500 0 4.500 1.500 5.600 3.800l10.600 21.600 23.700 3.500c5.200.8 7.200 7 3.500 10.700L76.200 62.300l4 23.600c.9 5.100-4.500 9-9.100 6.600L50 81.400 28.900 92.500c-4.600 2.400-10-1.500-9.100-6.600l4-23.600L6.600 45.600C2.900 41.900 4.900 35.700 10.100 34.900l23.700-3.500L44.400 9.800C45.500 7.500 47.500 6 50 6z';
 const I=[P,'M10 32l20 16L50 14l20 34 20-16-9 48H19z','M50 6a28 28 0 0 1 17 50l9 36-26-12-26 12 9-36A28 28 0 0 1 50 6z','M24 16h52l18 24-44 48L6 40z','M50 4l10 14 16-6 2 17 17 2-6 16 11 9-13 11 4 17-17 2-6 16-18-8-18 8-6-16-17-2 4-17L0 56l11-9-6-16 17-2 2-17 16 6z'];
-$('cards').innerHTML=S.map(([n,m],i)=>`<li style="--d:${-(i*7%18)/4}s"><button class="in" aria-label="${n}، اعرضي رسالة الشكر"><span class="f"><span class="ic"><svg viewBox="0 0 100 100"><path d="${I[i%5]}"/></svg></span><span class="star"><svg viewBox="0 0 100 98"><defs><linearGradient id="g${i}" x2="0" y2="1"><stop stop-color="#fff3a3"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><path d="${P}" fill="url(#g${i})"/></svg><s></s><s></s><s></s></span><strong>${n}</strong><em>${TAG}</em><span class="more">رسالة الشكر</span></span><span class="f bk"><small>بطاقة تقدير</small><strong>${n}</strong><span>${m}</span><i>${FOOT}</i></span></button></li>`).join('');
-const L=[...document.querySelectorAll('#cards li')];
+/* أقسام اختيارية: SEC=[[العنوان،الوصف،التذييل]] والعنصر الثالث في S رقم القسم */
+const G=typeof SEC==='undefined'?null:SEC;
+$('cards').innerHTML=S.map(([n,m,q],i)=>`${G&&(!i||S[i-1][2]!==q)?`<li class="sec"><h2>${G[q][0]}</h2><p>${G[q][1]}</p></li>`:''}<li${G&&!q?' class="peak"':''} style="--d:${-(i*7%18)/4}s"><button class="in" aria-label="${n}، اعرضي رسالة الشكر"><span class="f"><span class="ic"><svg viewBox="0 0 100 100"><path d="${I[G&&!q?1:i%5]}"/></svg></span><span class="star"><svg viewBox="0 0 100 98"><defs><linearGradient id="g${i}" x2="0" y2="1"><stop stop-color="#fff3a3"/><stop offset=".45" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><path d="${P}" fill="url(#g${i})"/></svg><s></s><s></s><s></s></span><strong>${n}</strong><em>${TAG}</em><span class="more">رسالة الشكر</span></span><span class="f bk"><small>بطاقة تقدير</small><strong>${n}</strong><span>${m}</span><i>${G?G[q][2]:FOOT}</i></span></button></li>`).join('');
+const L=[...document.querySelectorAll('#cards li:not(.sec)')];
 
 /* sound */
 let snd=false,ac=null;
