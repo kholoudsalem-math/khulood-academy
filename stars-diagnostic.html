@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>نجوم في سماء نافس، التشخيصي | أكاديمية أ.خلود للرياضيات</title>
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{--sky:#0d1b4c;--mid:#23348a;--dawn:#5b4bb5;--gold:#ffd23f;--ink:#fff;--soft:#d5dcff;--disp:"Reem Kufi","Readex Pro",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:17px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip;background:var(--sky) linear-gradient(180deg,#0d1b4c 0%,#23348a 62%,#5b4bb5 100%) no-repeat}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:14px}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wrap{position:relative;width:100%;max-width:1120px;margin:0 auto;padding:16px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:52px;height:52px;border-radius:12px;background:#fff;padding:3px}
+.top b{flex:1;font-family:var(--disp);font-size:18px;line-height:1.3}
+.top a{color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;font-size:14px;text-decoration:none;white-space:nowrap}
+.head{text-align:center;padding:22px 0 6px}
+h1{font-family:var(--disp);font-size:clamp(36px,8vw,64px);line-height:1.2;margin:0;color:var(--gold)}
+.head .no{display:inline-block;background:var(--gold);color:#14285f!important;font-family:var(--disp);font-weight:700;border-radius:999px;padding:2px 24px;font-size:22px!important}
+.head p{margin:8px auto 0;max-width:40ch;font-size:18px;color:var(--soft)}
+#field{position:relative;margin-top:18px}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{position:relative;list-style:none;margin:0;padding:0 0 26px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 8px}
+#stars li:nth-child(even){transform:translateY(26px)}
+.st{width:100%;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.st svg{width:clamp(74px,10vw,112px);height:auto;overflow:visible;filter:drop-shadow(0 0 12px rgba(255,210,63,.55));transition:transform .2s;animation:tw 3.6s ease-in-out infinite;animation-delay:var(--d)}
+.st:hover svg{transform:scale(1.1) rotate(-6deg)}
+.st b{font-family:var(--disp);font-size:clamp(16px,2.1vw,21px);line-height:1.35;text-align:center}
+@keyframes tw{50%{filter:drop-shadow(0 0 22px rgba(255,210,63,.95))}}
+.hint{text-align:center;color:var(--soft);font-size:15px;margin:16px 0 0}
+.ground{flex:1;position:relative;margin-top:14px;background:#fff;color:#14285f;border-radius:50% 50% 0 0/70px 70px 0 0;padding:0 16px 22px;text-align:center}
+.crew{display:flex;justify-content:center;align-items:flex-end;gap:16px;transform:translateY(-26px);margin-bottom:-14px}
+.crew img{height:clamp(120px,22vw,170px);width:auto}
+.crew p{align-self:center;margin:0;max-width:22ch;background:#ffd23f;color:#14285f;border-radius:18px;padding:10px 16px;font-family:var(--disp);font-size:clamp(16px,2.4vw,21px);line-height:1.5}
+.stamp{margin:0;font-family:var(--disp);font-size:19px}.ground small{color:#46558c;font-size:14px}
+dialog{border:0;border-radius:24px;padding:26px 22px 22px;width:min(420px,calc(100% - 32px));text-align:center;color:#14285f;background:#fff;border-top:10px solid var(--gold)}
+dialog::backdrop{background:rgba(8,14,44,.72)}
+dialog img{height:130px}dialog h2{font-family:var(--disp);font-size:30px;margin:6px 0 0;line-height:1.3}
+dialog .sc{display:inline-block;background:var(--gold);border-radius:999px;padding:2px 16px;font-weight:600;margin:6px 0}
+dialog p{margin:8px 0 16px;font-size:18px;line-height:1.8}
+dialog button{background:#14285f;color:#fff;border-radius:999px;min-height:44px;padding:8px 28px;font-weight:600}
+@media(max-width:700px){#stars{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.crew{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="top"><img src="img/logo.png" alt=""><b>أكاديمية أ.خلود<br>للرياضيات</b><a href="./#nafs">العودة للمنصة</a></div>
+  <header class="head"><h1>نجوم في سماء نافس</h1><p class="no">التشخيصي</p><p>طالبات الصف الثالث المتميزات في اختبار نافس التشخيصي لمادة الرياضيات</p></header>
+  <main id="field"><svg id="lines" aria-hidden="true"></svg><ul id="stars"></ul></main>
+  <p class="hint">اضغطي على نجمتك لتقرئي رسالة التهنئة</p>
+</div>
+<footer class="ground">
+  <div class="crew"><img src="img/girl-trophy.webp" alt="طالبة الأكاديمية تحمل كأسًا"><p>مبارك لنجماتنا هذا التألق!</p><img src="img/pz-clap.webp" alt="قطعة الأحجية تصفق"></div>
+  <p class="stamp">إعداد المعلمة/أ. خلود سالم</p><small>ابتدائية التحفيظ الأولى بأبها، ١٤٤٨هـ</small>
+</footer>
+<dialog id="dlg" aria-labelledby="dn"><img src="img/girl-clap.webp" alt=""><h2 id="dn"></h2><span class="sc">نجمة متميزة</span><p id="dm"></p><button id="dx">إغلاق</button></dialog>
+<script>
+{
+// [الاسم، الرسالة]
+const S=[
+["غادة علي","نجمتنا المتألقة غادة، نبارك لك هذا التميز الباهر في اختبار نافس لمادة الرياضيات! همتك العالية وذكاؤك الوقاد يصنعان المستقبل."],
+["رسيل علي","فخورون بكِ يا رسيل! لقد أثبتِ بفهمك العميق للرياضيات وتفوقك في اختبار نافس أنكِ نجمة تضيء في سماء الإبداع."],
+["رغد حاج","إلى النجمة رغد، كل الشكر والتقدير لجهودك الرائعة وتفوقك المميز في اختبار نافس لمادة الرياضيات. استمري في التوهج!"],
+["سمر محمد","مبارك التفوق يا سمر! تميزك في اختبار نافس لمادة الرياضيات يعكس شغفك وإصرارك على النجاح. دمتِ فخرًا لمدرستك."],
+["ليان محمد","المبدعة ليان، تهانينا الحارة بتفوقكِ الباهر في اختبار نافس الرياضيات. تفوقكِ شهادة على عظيم جهدكِ وذكائكِ."]];
+const $=i=>document.getElementById(i),C=['#ffd23f','#5fe0d8','#8fc0ff','#ff9d8f'];
+$('stars').innerHTML=S.map(([n],i)=>`<li><button class="st" data-i="${i}" style="--d:${-(i*7%18)/5}s"><svg viewBox="0 0 100 96" aria-hidden="true"><path d="M50 5l13.5 27.6 30.4 4.3-22 21.3 5.3 30.2L50 74 22.800 88.400l5.300-30.200-22-21.300 30.400-4.300z" fill="#ffd23f" stroke="${C[i%4]}" stroke-width="5" stroke-linejoin="round"/><path d="M50 16l9.500 19.500" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg><b>${n}</b></button></li>`).join('');
+const dlg=$('dlg');
+$('stars').onclick=e=>{const b=e.target.closest('.st');if(!b)return;const s=S[b.dataset.i];$('dn').textContent=s[0];$('dm').textContent=s[1];dlg.showModal()};
+$('dx').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+const draw=()=>{
+  const f=$('field').getBoundingClientRect(),cols=innerWidth>700?5:3;
+  const p=[...document.querySelectorAll('.st svg')].map(s=>{const r=s.getBoundingClientRect();return[r.x-f.x+r.width/2,r.y-f.y+r.height/2]});
+  let d='';p.forEach((q,i)=>{if(i%cols)d+=`M${p[i-1]}L${q}`});
+  $('lines').innerHTML=`<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+  const c=$('dust'),w=document.documentElement.clientWidth,h=document.body.scrollHeight;c.width=w;c.height=h;c.style.height=h+'px';
+  const x=c.getContext('2d');let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;
+  for(let i=0;i<w*h/6500;i++){x.globalAlpha=.25+R()*.6;x.fillStyle='#fff';x.beginPath();x.arc(R()*w,R()*h*.82,.5+R()*1.4,0,7);x.fill()}
+};
+const ro=new ResizeObserver(draw);ro.observe($('field'));document.fonts?.ready.then(draw);
+}
+</script>
+</body>
+</html>
