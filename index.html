@@ -374,6 +374,7 @@ section{padding-block:26px}
 .explain{background:var(--green-soft);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:10px}
 /* honor */
 .honor{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
+.hcls{font-size:20px;margin:0 0 10px}.honor+.hcls{margin-top:24px}
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 10px 0;min-height:230px}
 .pod{flex:1;max-width:120px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .pod .nm{font-weight:600;font-size:14px;overflow-wrap:anywhere}
@@ -658,10 +659,7 @@ footer .wrap{padding-block:22px;display:flex;justify-content:space-between;gap:1
   <!-- HONOR -->
   <section id="honor">
     <div class="sh"><div class="sht"><i class="mc girl-trophy" aria-hidden="true"></i><i class="mc pz-trophy" aria-hidden="true"></i><div><h2>لوحة الشرف</h2><p id="honorWeek"></p></div></div><button class="btn ghost" id="editHonor" hidden>تعديل اللوحة</button></div>
-    <div class="honor">
-      <div class="podium" id="podium"></div>
-      <div class="hlist" id="hlist"></div>
-    </div>
+    <div id="honorBoards"></div>
     <div class="editor" id="honorEditor" hidden>
       <div style="margin-bottom:10px"><label for="hWeek">عنوان الأسبوع</label><input id="hWeek"></div>
       <div id="hRows"></div>
@@ -723,7 +721,7 @@ footer .wrap{padding-block:22px;display:flex;justify-content:space-between;gap:1
 </div>
 </div>
 
-<script type="application/json" id="honorData">{"week":"لوحة شرف الصف الثالث ب · ٢٣ ديسمبر ٢٠٢٦","list":[{"n":"رغد عبدالصمد","s":323,"w":""},{"n":"رغد حاج","s":278,"w":""},{"n":"ليان محمد","s":258,"w":""},{"n":"سمر محمد","s":null,"w":""},{"n":"رتيل علي","s":null,"w":""}]}</script>
+<script type="application/json" id="honorData">{"week":"الأربعاء ٢٣ ديسمبر ٢٠٢٦","g":"3","cls":"الصف الثالث أ","list":[{"n":"رسيل علي","s":290,"w":""},{"n":"روين ظافر","s":285,"w":""},{"n":"دينا مانع","s":270,"w":""},{"n":"ملاذ علي","s":null,"w":""},{"n":"غادة علي","s":null,"w":""}],"more":[{"g":"3","cls":"الصف الثالث ب","list":[{"n":"رغد عبدالصمد","s":323,"w":""},{"n":"رغد حاج","s":278,"w":""},{"n":"ليان محمد","s":258,"w":""},{"n":"سمر محمد","s":null,"w":""},{"n":"رتيل علي","s":null,"w":""}]},{"g":"4","cls":"الصف الرابع أ","list":[{"n":"ترف علي","s":105,"w":""},{"n":"سندس ضياء الله","s":85,"w":""},{"n":"حلا أحمد","s":75,"w":""},{"n":"أسيل عبدالعزيز","s":null,"w":""},{"n":"جنى علي","s":null,"w":""}]}]}</script>
 <script>
 const PAGE_SRC=document.body.innerHTML;
 const AR='٠١٢٣٤٥٦٧٨٩';
@@ -1017,12 +1015,15 @@ function renderGifted(){
 let HONOR=JSON.parse(document.getElementById('honorData').textContent);
 const crown='<svg class="crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function renderHonor(){
-  const L=HONOR.list.slice().sort((a,b)=>(b.s||0)-(a.s||0));
-  document.getElementById('honorWeek').textContent=HONOR.week;
+const pts=x=>x.s==null?'':ar(x.s)+(x.s%100>2&&x.s%100<11?' نقاط':' نقطة');
+function honorBoard(B){
+  const L=B.list.slice().sort((a,b)=>(b.s||0)-(a.s||0));
   const top=[L[1],L[0],L[2]],cls=['p2','p1','p3'],rk=[2,1,3];
-  document.getElementById('podium').innerHTML=top.map((x,i)=>x?`<div class="pod ${cls[i]}">${i===1?crown:''}<span class="nm">${esc(x.n)}</span><span class="sc">${x.s==null?'':ar(x.s)+' نقطة'}</span><div class="blk">${ar(rk[i])}</div></div>`:'').join('');
-  document.getElementById('hlist').innerHTML=L.length?L.map((x,i)=>`<div class="hrow"><span class="rk">${ar(i+1)}</span><span>${esc(x.n)}<span class="why">${esc(x.w||'')}</span></span><b>${x.s==null?'':ar(x.s)+' نقطة'}</b></div>`).join(''):'<p class="note">لم تُضف أسماء بعد.</p>';
+  return `${B.cls?`<h3 class="hcls">${esc(B.cls)}</h3>`:''}<div class="honor"><div class="podium">${top.map((x,i)=>x?`<div class="pod ${cls[i]}">${i===1?crown:''}<span class="nm">${esc(x.n)}</span><span class="sc">${pts(x)}</span><div class="blk">${ar(rk[i])}</div></div>`:'').join('')}</div><div class="hlist">${L.length?L.map((x,i)=>`<div class="hrow"><span class="rk">${ar(i+1)}</span><span>${esc(x.n)}<span class="why">${esc(x.w||'')}</span></span><b>${pts(x)}</b></div>`).join(''):'<p class="note">لم تُضف أسماء بعد.</p>'}</div></div>`;
+}
+function renderHonor(){
+  document.getElementById('honorWeek').textContent=HONOR.week;
+  document.getElementById('honorBoards').innerHTML=[HONOR,...(HONOR.more||[])].filter(b=>!b.g||b.g===grade).map(honorBoard).join('');
 }
 let artifactCap=null;
 (async()=>{try{
@@ -1041,7 +1042,7 @@ document.getElementById('hAdd').onclick=()=>{document.getElementById('hRows').in
 document.getElementById('hCancel').onclick=()=>document.getElementById('honorEditor').hidden=true;
 document.getElementById('hSave').onclick=async()=>{
   const list=[...document.querySelectorAll('#hRows .erow')].map(r=>({n:r.querySelector('.hn').value.trim(),s:r.querySelector('.hs').value===''?null:Math.max(0,parseInt(r.querySelector('.hs').value)||0),w:r.querySelector('.hw').value.trim()})).filter(x=>x.n);
-  const data={week:document.getElementById('hWeek').value.trim()||'لوحة الشرف',list};
+  const data={...HONOR,week:document.getElementById('hWeek').value.trim()||'لوحة الشرف',list};
   const msg=document.getElementById('hMsg');msg.textContent='جارٍ النشر...';
   const json=JSON.stringify(data).replace(/</g,'\\u003c');
   const body=PAGE_SRC.replace(/<script type="application\/json" id="honorData">[\s\S]*?<\/script>/,'<script type="application/json" id="honorData">'+json+'<\/script>');
