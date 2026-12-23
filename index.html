@@ -558,6 +558,12 @@ footer .wrap{padding-block:22px;display:flex;justify-content:space-between;gap:1
           <a class="nsitem" href="stars.html"><span class="nsn">٢</span><span><b>نجوم في سماء نافس · المحاكي ١</b><small>١٨ نجمة بالدرجة الكاملة في الرياضيات، اضغطي لعرض اللوحة</small></span><span class="go">اعرضي ←</span></a>
         </div>
       </details>
+      <details class="nstars" id="miyariStars" hidden>
+        <summary><span class="nsic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z" fill="#ffd166" stroke="#3d3266" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span class="nst"><b>نجمات الاختبار المعياري</b><small>المتميزات في رياضيات الصف الرابع</small></span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+        <div class="nslist">
+          <a class="nsitem" href="stars-g4.html"><span class="nsn">★</span><span><b>نجمات الاختبار المعياري ١ و٢ · ١٤٤٨هـ</b><small>٢٢ نجمة بالدرجة الكاملة في الرياضيات، اضغطي لعرض اللوحة</small></span><span class="go">اعرضي ←</span></a>
+        </div>
+      </details>
       <div class="nafs-body">
         <div class="dom">
           <h3 id="domTitle">نتائجي في مجالات نافس</h3>
@@ -1189,7 +1195,7 @@ function setGrade(g){
   document.getElementById('nafsTitle').textContent=T3?'نافس':'الاختبار المعياري';
   document.getElementById('navNafs').textContent=T3?'نافس':'الاختبار المعياري';
   document.getElementById('domTitle').textContent=T3?'نتائجي في مجالات نافس':'نتائجي في مجالات الاختبار المعياري';
-  document.getElementById('nafsStars').hidden=!T3;
+  document.getElementById('nafsStars').hidden=!T3;document.getElementById('miyariStars').hidden=T3;
   document.getElementById('nafsDesc').textContent=g==='3'
    ?'اختبار قصير محاكٍ لاختبارات نافس الوطنية للصف الثالث، بأسئلة اختيار من متعدد موزّعة على مجالات الرياضيات. تظهر نتيجتك في كل مجال بعد الإجابة.'
    :'اختبار معياري قصير للصف الرابع، بأسئلة اختيار من متعدد موزّعة على مجالات الرياضيات. يقيس مستواك في كل مجال، وتظهر نتيجتك بعد الإجابة.';
